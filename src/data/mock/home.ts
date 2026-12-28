@@ -1,0 +1,215 @@
+import type { MoodId, QuickAction, Suggestion } from "@/services/types";
+
+/** SAMPLE / UX COPY DATA for the Home screen. Nothing here is persisted. */
+export const QUICK_ACTIONS: QuickAction[] = [
+  {
+    id: "talk",
+    label: "Talk it through",
+    description: "Start with whatever is on your mind.",
+    href: "/chat",
+    icon: "chat",
+  },
+  {
+    id: "breathe",
+    label: "Take a breathing pause",
+    description: "Two minutes of breathing with Mithra.",
+    href: "/relief?tool=breathing",
+    icon: "wind",
+  },
+  {
+    id: "library",
+    label: "Browse the library",
+    description: "Short reads and tools for student life.",
+    href: "/wellbeing",
+    icon: "book",
+  },
+  {
+    id: "support",
+    label: "Find support",
+    description: "See sample counsellors and request a slot.",
+    href: "/support",
+    icon: "support",
+  },
+];
+
+const DEFAULT_SUGGESTIONS: Suggestion[] = [
+  {
+    id: "default-talk",
+    title: "Put a sentence to what's on your mind",
+    description: "You don't need the right words. Mithra can ask a gentle question to help you start.",
+    durationLabel: "2–5 min",
+    kind: "talk",
+    href: "/chat",
+    ctaLabel: "Start talking",
+  },
+  {
+    id: "default-breathe",
+    title: "Try a two-minute breathing pause",
+    description: "Follow a slow 4-4-6 rhythm. Stop whenever you like — there is no streak to keep.",
+    durationLabel: "2 min",
+    kind: "practice",
+    href: "/relief?tool=breathing",
+    ctaLabel: "Open breathing",
+  },
+  {
+    id: "default-library",
+    title: "See what's in the Wellbeing Space",
+    description: "Browse short, sample readings by mood and topic whenever you're ready.",
+    durationLabel: "3 min",
+    kind: "library",
+    href: "/wellbeing",
+    ctaLabel: "Browse library",
+  },
+];
+
+const SUGGESTIONS_BY_MOOD: Record<MoodId, Suggestion[]> = {
+  low: [
+    {
+      id: "low-breathe",
+      title: "Stay with one slow breath",
+      description: "No fixing, no pushing. Let Mithra breathe with you for two quiet minutes.",
+      durationLabel: "2 min",
+      kind: "practice",
+      href: "/relief?tool=breathing",
+      ctaLabel: "Breathe with Mithra",
+    },
+    {
+      id: "low-read",
+      title: "Read: When everything feels heavy",
+      description: "A short, gentle perspective for the hours when everything feels like a lot.",
+      durationLabel: "4 min read",
+      kind: "read",
+      href: "/wellbeing/when-everything-feels-heavy",
+      ctaLabel: "Read the note",
+    },
+    {
+      id: "low-talk",
+      title: "Say one small thing to Mithra",
+      description: "You don't have to explain all of it. One sentence is enough to begin.",
+      durationLabel: "2–5 min",
+      kind: "talk",
+      href: "/chat?q=I%20feel%20low%20and%20I%20don%27t%20know%20where%20to%20start",
+      ctaLabel: "Start talking",
+    },
+  ],
+  heavy: [
+    {
+      id: "heavy-ground",
+      title: "Unclench with 5-4-3-2-1 grounding",
+      description: "Move through your five senses, one small step at a time, without rushing.",
+      durationLabel: "3 min",
+      kind: "practice",
+      href: "/relief?tool=grounding",
+      ctaLabel: "Open grounding",
+    },
+    {
+      id: "heavy-read",
+      title: "Read: Exam-season nerves without the spiral",
+      description: "A practical way to shrink a scary workload into the next doable step.",
+      durationLabel: "5 min read",
+      kind: "read",
+      href: "/wellbeing/exam-season-nerves",
+      ctaLabel: "Read the guide",
+    },
+    {
+      id: "heavy-drift",
+      title: "Let one worry drift for a minute",
+      description: "Set a worry down on a paper boat and give your mind a short break.",
+      durationLabel: "1 min",
+      kind: "practice",
+      href: "/relief?tool=drift",
+      ctaLabel: "Let it drift",
+    },
+  ],
+  okay: [
+    {
+      id: "okay-focus",
+      title: "Try a 10-minute focus block",
+      description: "A short timer, one task, no pressure to be productive beyond it.",
+      durationLabel: "10 min",
+      kind: "practice",
+      href: "/relief?tool=focus&minutes=10",
+      ctaLabel: "Start a focus block",
+    },
+    {
+      id: "okay-read",
+      title: "Read: The two-minute start",
+      description: "A small practice for days when starting feels harder than the task itself.",
+      durationLabel: "3 min read",
+      kind: "read",
+      href: "/wellbeing/two-minute-start",
+      ctaLabel: "Read the practice",
+    },
+    {
+      id: "okay-talk",
+      title: "Talk through what's sitting with you",
+      description: "Mithra can help you sort a jumble of thoughts into one next step.",
+      durationLabel: "3–6 min",
+      kind: "talk",
+      href: "/chat?q=I%20feel%20okay%20but%20a%20few%20things%20are%20on%20my%20mind",
+      ctaLabel: "Start talking",
+    },
+  ],
+  good: [
+    {
+      id: "good-focus",
+      title: "Use the steady energy: 15-minute focus",
+      description: "A calm timer for one thing you'd feel good to finish today.",
+      durationLabel: "15 min",
+      kind: "practice",
+      href: "/relief?tool=focus&minutes=15",
+      ctaLabel: "Start a focus block",
+    },
+    {
+      id: "good-friend",
+      title: "Read: Supporting a friend who's struggling",
+      description: "Simple, boundaried ways to show up for someone without carrying it all.",
+      durationLabel: "4 min read",
+      kind: "read",
+      href: "/wellbeing/supporting-a-friend",
+      ctaLabel: "Read the guide",
+    },
+    {
+      id: "good-support",
+      title: "See what support is available",
+      description: "Sample counsellor profiles and a simple way to request a slot.",
+      durationLabel: "2 min",
+      kind: "support",
+      href: "/support",
+      ctaLabel: "Open Support Connect",
+    },
+  ],
+  bright: [
+    {
+      id: "bright-focus",
+      title: "Channel it into a 15-minute sprint",
+      description: "Pick one task, set the timer, and let the rest wait until it rings.",
+      durationLabel: "15 min",
+      kind: "practice",
+      href: "/relief?tool=focus&minutes=15",
+      ctaLabel: "Start a focus block",
+    },
+    {
+      id: "bright-friend",
+      title: "Share the good energy",
+      description: "Read how to support a friend who might be having a harder week.",
+      durationLabel: "4 min read",
+      kind: "read",
+      href: "/wellbeing/supporting-a-friend",
+      ctaLabel: "Read the guide",
+    },
+    {
+      id: "bright-library",
+      title: "Explore the sample resource library",
+      description: "Templates for planning, asking for extensions, wind-down routines and more.",
+      durationLabel: "4 min",
+      kind: "library",
+      href: "/resources",
+      ctaLabel: "Browse resources",
+    },
+  ],
+};
+
+export function suggestionsForMood(mood: MoodId | null): Suggestion[] {
+  return mood ? SUGGESTIONS_BY_MOOD[mood] : DEFAULT_SUGGESTIONS;
+}

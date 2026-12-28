@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Mithra">
+  <rect width="64" height="64" rx="14" fill="#f1eee7"/>
+  <path d="M32 7c11 0 20.6 5.6 22.8 15.8C57 33 51.6 45.4 42.8 52.1 34.8 58.2 21.2 58.4 13.4 51.6 5.2 44.4 4.2 30.4 9.4 20.2 13.8 11.5 21.8 7 32 7Z" fill="#232323"/>
+  <ellipse cx="24" cy="26" rx="3.2" ry="6.4" fill="#f1eee7"/>
+  <ellipse cx="40" cy="26" rx="3.2" ry="6.4" fill="#f1eee7"/>
+  <circle cx="32" cy="43" r="3.4" fill="#ff9100"/>
+</svg>

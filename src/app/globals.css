@@ -1,0 +1,683 @@
+@import "tailwindcss";
+
+/*
+ * Mithra design tokens.
+ * Source of truth: design.md (Content Architecture, alpha), copied unmodified.
+ * Accessibility additions are documented in DESIGN_NOTES.md:
+ *   - error-text (#b42318) for readable small error copy; error (#d92d20) stays for borders/icons
+ *   - muted (#5f5a52) for secondary copy
+ *   - fluid display sizes, 44px interactive targets, visible focus rings
+ */
+@theme inline {
+  /* Colours from design.md */
+  --color-primary: #ff9100;
+  --color-secondary: #232323;
+  --color-tertiary: #dedede;
+  --color-neutral: #f1eee7;
+  --color-surface: #f4ece4;
+  --color-on-surface: #232323;
+  --color-error: #d92d20;
+
+  /* Accessibility additions (see DESIGN_NOTES.md) */
+  --color-error-text: #b42318;
+  --color-muted: #5f5a52;
+
+  /* Typography */
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  --text-headline-display: clamp(3rem, 1.95rem + 4.65vw, 5rem);
+  --text-headline-display--line-height: 1;
+  --text-headline-display--font-weight: 500;
+
+  --text-headline-lg: clamp(2.25rem, 1.55rem + 3.1vw, 3.3125rem);
+  --text-headline-lg--line-height: 1.2;
+  --text-headline-lg--font-weight: 500;
+
+  --text-headline-md: clamp(1.875rem, 1.55rem + 1.4vw, 2.25rem);
+  --text-headline-md--line-height: 1.2;
+  --text-headline-md--font-weight: 400;
+
+  --text-headline-sm: 1.5rem;
+  --text-headline-sm--line-height: 1.2;
+  --text-headline-sm--font-weight: 400;
+
+  --text-body-lg: 1.125rem;
+  --text-body-lg--line-height: 1.5556;
+  --text-body-md: 1rem;
+  --text-body-md--line-height: 1.5;
+  --text-body-sm: 0.875rem;
+  --text-body-sm--line-height: 1.4286;
+  --text-label-lg: 1rem;
+  --text-label-lg--line-height: 1.5;
+  --text-label-md: 0.875rem;
+  --text-label-md--line-height: 1.4286;
+  --text-label-sm: 0.75rem;
+  --text-label-sm--line-height: 1.3333;
+  --text-mono-xs: 0.75rem;
+  --text-mono-xs--line-height: 1.3333;
+
+  /* Shape: rounded.sm=4, md=8, lg=12, xl=20 */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 20px;
+
+  /* Spacing: xs=4, sm=12, md=20, lg=48, xl=80 (4px base for micro spacing) */
+  --spacing-xs: 4px;
+  --spacing-sm: 12px;
+  --spacing-md: 20px;
+  --spacing-lg: 48px;
+  --spacing-xl: 80px;
+
+  /*
+   * Restore Tailwind's standard max-w-* sizes. Tailwind resolves max-width from
+   * --max-width-* before --spacing-*, so these keep `max-w-sm/md/lg/xl` at their
+   * usual 24/28/32/36rem while the spacing tokens above stay available for p-*, gap-*.
+   */
+  --max-width-xs: 20rem;
+  --max-width-sm: 24rem;
+  --max-width-md: 28rem;
+  --max-width-lg: 32rem;
+  --max-width-xl: 36rem;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    /* The top ScrollProgress bar replaces the native page scrollbar. */
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  html::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+
+  body {
+    background-color: var(--color-neutral);
+    color: var(--color-on-surface);
+    font-family: var(--font-mono);
+    font-size: 1rem;
+    line-height: 1.5;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-sans);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background-color: var(--color-primary);
+    color: var(--color-secondary);
+  }
+
+  :where(a, button, input, textarea, select, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--color-on-surface);
+    outline-offset: 3px;
+  }
+
+  .dark-surface :where(a, button, input, textarea, select, summary, [tabindex]):focus-visible {
+    outline-color: var(--color-neutral);
+  }
+
+  section[id],
+  div[id] {
+    scroll-margin-top: 6.5rem;
+  }
+}
+
+@layer components {
+  .container-page {
+    width: 100%;
+    max-width: 90rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+
+  @media (min-width: 768px) {
+    .container-page {
+      padding-inline: 2rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .container-page {
+      padding-inline: 3rem;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .container-page {
+      padding-inline: 5rem;
+    }
+  }
+
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    line-height: 1rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+
+  .dark-surface .eyebrow {
+    color: color-mix(in srgb, var(--color-neutral) 72%, transparent);
+  }
+
+  .text-link {
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+    text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+    transition: text-decoration-color 180ms ease, color 180ms ease;
+  }
+
+  .text-link:hover {
+    text-decoration-color: currentColor;
+  }
+
+  /* Long-form reading: GeistMono by default, optional GeistSans via Comfort reading toggle */
+  .reading-prose {
+    font-family: var(--font-mono);
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--color-on-surface);
+  }
+
+  .reading-prose p + p {
+    margin-top: 1rem;
+  }
+
+  .reading-prose strong {
+    font-weight: 600;
+  }
+
+  .reading-prose a {
+    text-decoration-line: underline;
+    text-underline-offset: 4px;
+  }
+
+  [data-reading="comfort"] .reading-prose {
+    font-family: var(--font-sans);
+    font-size: 1.125rem;
+    line-height: 1.7;
+  }
+
+  [data-reading="comfort"] .reading-prose p + p {
+    margin-top: 1.15rem;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Motion                                                              */
+/* ------------------------------------------------------------------ */
+
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page-enter {
+  animation: page-enter 360ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+@keyframes overlay-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes overlay-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, calc(-50% + 12px)) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+@keyframes dialog-out {
+  from {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate(-50%, calc(-50% + 8px)) scale(0.985);
+  }
+}
+
+.dialog-content {
+  transform: translate(-50%, -50%);
+}
+
+.dialog-overlay[data-state="open"] {
+  animation: overlay-in 180ms ease-out;
+}
+
+.dialog-overlay[data-state="closed"] {
+  animation: overlay-out 140ms ease-in;
+}
+
+.dialog-content[data-state="open"] {
+  animation: dialog-in 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dialog-content[data-state="closed"] {
+  animation: dialog-out 140ms ease-in;
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.rise-in {
+  animation: rise-in 320ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+@keyframes blink-dot {
+  0%,
+  80%,
+  100% {
+    opacity: 0.25;
+    transform: translateY(0);
+  }
+  40% {
+    opacity: 1;
+    transform: translateY(-2px);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Mithra companion                                                    */
+/* ------------------------------------------------------------------ */
+
+.mithra {
+  --m-body: var(--color-secondary);
+  --m-eye: var(--color-neutral);
+  --m-dot: var(--color-primary);
+  --m-size: 8rem;
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: var(--m-size);
+  height: var(--m-size);
+  flex: none;
+}
+
+.mithra[data-tone="light"] {
+  --m-body: var(--color-neutral);
+  --m-eye: var(--color-secondary);
+}
+
+/* Compact welcome pebble in the Chat empty state, so starters stay above the fold. */
+.mithra.chat-welcome-companion {
+  --m-size: 4rem;
+}
+
+@media (min-width: 768px) {
+  .mithra.chat-welcome-companion {
+    --m-size: 5rem;
+  }
+}
+
+.mithra[data-size="xs"] {
+  --m-size: 2.25rem;
+}
+
+.mithra[data-size="sm"] {
+  --m-size: 3rem;
+}
+
+.mithra[data-size="md"] {
+  --m-size: 6rem;
+}
+
+.mithra[data-size="lg"] {
+  --m-size: clamp(9rem, 22vw, 12rem);
+}
+
+.mithra[data-size="xl"] {
+  --m-size: clamp(11rem, 30vw, 19rem);
+}
+
+.mithra__orbit {
+  position: absolute;
+  inset: 2%;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--m-body) 22%, transparent);
+  opacity: 0;
+  transform: scale(0.84);
+  transition:
+    opacity 320ms ease,
+    transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.mithra__body {
+  position: relative;
+  width: 72%;
+  height: 68%;
+  border-radius: 56% 44% 52% 48% / 47% 53% 45% 55%;
+  background-color: var(--m-body);
+  transform: rotate(-5deg);
+  transition:
+    transform 480ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-radius 520ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 360ms ease;
+  animation: mithra-bob 6.5s ease-in-out infinite;
+}
+
+.mithra__eye {
+  position: absolute;
+  top: 35%;
+  width: 11%;
+  height: 21%;
+  border-radius: 999px;
+  background-color: var(--m-eye);
+  transform-origin: center;
+  animation: mithra-blink 5.8s ease-in-out infinite;
+}
+
+.mithra__eye--left {
+  left: 29%;
+}
+
+.mithra__eye--right {
+  right: 29%;
+}
+
+.mithra__dot {
+  position: absolute;
+  left: 50%;
+  bottom: 14%;
+  width: 9%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background-color: var(--m-dot);
+  transform: translateX(-50%);
+}
+
+.mithra__thoughts {
+  position: absolute;
+  top: 4%;
+  right: 6%;
+  display: flex;
+  gap: calc(var(--m-size) * 0.03);
+  opacity: 0;
+  transition: opacity 220ms ease;
+}
+
+.mithra__thoughts i {
+  width: calc(var(--m-size) * 0.058);
+  height: calc(var(--m-size) * 0.058);
+  border-radius: 50%;
+  background-color: var(--m-dot);
+}
+
+.mithra[data-size="xs"] .mithra__thoughts,
+.mithra[data-size="sm"] .mithra__thoughts {
+  display: none;
+}
+
+.mithra[data-state="listening"] .mithra__orbit {
+  opacity: 1;
+  transform: scale(1);
+  border-style: dashed;
+  animation: mithra-orbit 16s linear infinite;
+}
+
+.mithra[data-state="listening"] .mithra__body {
+  transform: rotate(3deg) scale(1.025);
+  border-radius: 48% 52% 46% 54% / 55% 45% 52% 48%;
+}
+
+.mithra[data-state="listening"] .mithra__eye {
+  height: 25%;
+}
+
+.mithra[data-state="thinking"] .mithra__orbit {
+  opacity: 0.55;
+  transform: scale(0.94);
+}
+
+.mithra[data-state="thinking"] .mithra__body {
+  transform: rotate(-9deg) translateY(-2%);
+  border-radius: 52% 48% 56% 44% / 44% 56% 46% 54%;
+}
+
+.mithra[data-state="thinking"] .mithra__thoughts {
+  opacity: 1;
+}
+
+.mithra[data-state="thinking"] .mithra__thoughts i {
+  animation: think-dot 1.15s ease-in-out infinite;
+}
+
+.mithra[data-state="thinking"] .mithra__thoughts i:nth-child(2) {
+  animation-delay: 140ms;
+}
+
+.mithra[data-state="thinking"] .mithra__thoughts i:nth-child(3) {
+  animation-delay: 280ms;
+}
+
+.mithra[data-state="happy"] .mithra__body {
+  transform: rotate(-3deg) translateY(-4%) scale(1.04);
+  border-radius: 54% 46% 50% 50% / 50% 50% 46% 54%;
+  animation: mithra-pop 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mithra[data-state="happy"] .mithra__eye {
+  height: 12%;
+  top: 39%;
+}
+
+.mithra[data-state="calm"] .mithra__body {
+  transform: rotate(-4deg) scale(0.985);
+  animation-duration: 9s;
+}
+
+.mithra[data-state="calm"] .mithra__eye {
+  height: 9%;
+  top: 41%;
+}
+
+.mithra[data-state="breathing"] .mithra__body {
+  animation: none;
+  transform: rotate(-5deg) scale(var(--breath-scale, 1));
+  transition: transform var(--breath-duration, 4000ms) ease-in-out;
+}
+
+.mithra[data-state="breathing"] .mithra__orbit {
+  opacity: 0.85;
+  transform: scale(calc(0.92 + (var(--breath-scale, 1) - 1) * 1.6));
+  transition:
+    opacity 400ms ease,
+    transform var(--breath-duration, 4000ms) ease-in-out;
+}
+
+.mithra[data-state="breathing"] .mithra__eye {
+  height: 13%;
+  top: 39%;
+}
+
+@keyframes mithra-bob {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -3%;
+  }
+}
+
+@keyframes mithra-orbit {
+  to {
+    rotate: 360deg;
+  }
+}
+
+@keyframes mithra-blink {
+  0%,
+  44%,
+  50%,
+  100% {
+    scale: 1 1;
+  }
+  47% {
+    scale: 1 0.12;
+  }
+}
+
+@keyframes mithra-pop {
+  0% {
+    scale: 1;
+  }
+  45% {
+    scale: 1.08;
+  }
+  100% {
+    scale: 1;
+  }
+}
+
+@keyframes think-dot {
+  0%,
+  70%,
+  100% {
+    opacity: 0.35;
+    translate: 0 0;
+  }
+  35% {
+    opacity: 1;
+    translate: 0 -35%;
+  }
+}
+
+@keyframes breathe-ring {
+  0%,
+  100% {
+    transform: scale(0.92);
+    opacity: 0.4;
+  }
+  50% {
+    transform: scale(1.04);
+    opacity: 0.9;
+  }
+}
+
+.breathe-ring {
+  animation: breathe-ring 7s ease-in-out infinite;
+}
+
+@keyframes drift-boat {
+  0% {
+    opacity: 0;
+    transform: translate(-10%, 10px) rotate(-4deg);
+  }
+  15% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(72vw, -14px) rotate(5deg);
+  }
+}
+
+.drift-boat {
+  animation: drift-boat 5.5s cubic-bezier(0.33, 0, 0.2, 1) forwards;
+}
+
+@keyframes step-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.step-in {
+  animation: step-in 260ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.scrollbar-none {
+  scrollbar-width: none;
+}
+
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .mithra__body {
+    translate: none;
+  }
+
+  .breathe-ring,
+  .drift-boat {
+    animation: none !important;
+  }
+}
