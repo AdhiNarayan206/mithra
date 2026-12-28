@@ -22,7 +22,7 @@ export function TabsTrigger({
   return (
     <TabsPrimitive.Trigger
       className={cn(
-        "inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-full border border-secondary/20 bg-neutral px-4 py-2 font-mono text-label-sm tracking-[0.04em] text-on-surface uppercase transition-[background-color,border-color,color] duration-200 hover:border-secondary/45 hover:bg-surface data-[state=active]:border-secondary data-[state=active]:bg-secondary data-[state=active]:text-neutral",
+        "inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-full border border-secondary/20 bg-neutral px-4 py-2 font-sans text-label-sm tracking-[0.04em] text-on-surface uppercase transition-[background-color,border-color,color] duration-200 hover:border-secondary/45 hover:bg-surface data-[state=active]:border-secondary data-[state=active]:bg-secondary data-[state=active]:text-neutral",
         className,
       )}
       {...rest}

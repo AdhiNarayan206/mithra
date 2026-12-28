@@ -133,7 +133,7 @@ export function BreathingExercise() {
                 disabled={running}
                 onClick={() => chooseDuration(option.seconds)}
                 className={cn(
-                  "min-h-11 rounded-full border px-4 py-2 font-mono text-label-sm tracking-[0.04em] uppercase transition-[background-color,border-color,color] duration-200 disabled:cursor-not-allowed disabled:opacity-50",
+                  "min-h-11 rounded-full border px-4 py-2 font-sans text-label-sm tracking-[0.04em] uppercase transition-[background-color,border-color,color] duration-200 disabled:cursor-not-allowed disabled:opacity-50",
                   duration === option.seconds
                     ? "border-secondary bg-secondary text-neutral"
                     : "border-secondary/20 bg-neutral text-on-surface hover:border-secondary/45 hover:bg-surface",
@@ -165,7 +165,7 @@ export function BreathingExercise() {
               </p>
             </div>
             <div className="shrink-0 text-right">
-              <p className="font-mono text-[0.6875rem] tracking-[0.06em] text-muted uppercase" aria-hidden="true">
+              <p className="font-sans text-[0.6875rem] tracking-[0.06em] text-muted uppercase" aria-hidden="true">
                 {running ? "This phase" : "Time left"}
               </p>
               <p className="mt-1 font-sans text-[2.25rem] leading-none font-medium text-on-surface tabular-nums" aria-hidden="true">
@@ -189,7 +189,7 @@ export function BreathingExercise() {
                 style={{ width: `${progress}%` }}
               />
             </div>
-            <div className="mt-2 flex items-center justify-between font-mono text-[0.6875rem] tracking-[0.05em] text-muted uppercase">
+            <div className="mt-2 flex items-center justify-between font-sans text-[0.6875rem] tracking-[0.05em] text-muted uppercase">
               <span>{running ? PHASE_LABELS[phase] : finished ? "Complete" : "4-4-6 rhythm"}</span>
               <span>{running ? `${timeLabel} left` : `${duration / 60} min session`}</span>
             </div>
@@ -233,7 +233,7 @@ export function BreathingExercise() {
         breathScale={breathScale}
         breathDurationMs={breathDurationMs}
       >
-        <p className="font-mono text-label-sm tracking-[0.06em] text-neutral/70 uppercase">
+        <p className="font-sans text-label-sm tracking-[0.06em] text-neutral/70 uppercase">
           {running ? "Breathing with you" : finished ? "Session complete" : "Mithra is here"}
         </p>
         <p className="mt-2 font-sans text-[2rem] leading-none font-medium text-neutral tabular-nums">

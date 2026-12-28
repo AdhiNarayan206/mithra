@@ -11,7 +11,7 @@ export function SampleBadge({ label = "Sample data", tone = "light", className }
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1 rounded-full border px-2.5 py-1 font-mono text-[0.6875rem] leading-4 tracking-[0.06em] uppercase",
+        "inline-flex items-center gap-1 rounded-full border px-2.5 py-1 font-sans text-[0.6875rem] leading-4 tracking-[0.06em] uppercase",
         tone === "light"
           ? "border-secondary/20 bg-neutral text-muted"
           : "border-neutral/25 bg-transparent text-neutral",

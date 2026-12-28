@@ -54,7 +54,7 @@ function DesktopRail({ pathname }: { pathname: string }) {
         <div className="rounded-md border border-secondary/15 bg-surface p-4">
           <div className="flex items-center gap-2">
             <ShieldCheck className="size-4 text-on-surface" aria-hidden="true" />
-            <p className="font-mono text-label-sm tracking-[0.05em] text-on-surface uppercase">
+            <p className="font-sans text-label-sm tracking-[0.05em] text-on-surface uppercase">
               Private by design
             </p>
           </div>
@@ -86,7 +86,7 @@ function AppTopBar() {
           <Wordmark />
         </div>
 
-        <p className="hidden items-center gap-2 font-mono text-label-sm tracking-[0.06em] text-muted uppercase lg:flex">
+        <p className="hidden items-center gap-2 font-sans text-label-sm tracking-[0.06em] text-muted uppercase lg:flex">
           <span className="size-2 rounded-full bg-primary" aria-hidden="true" />
           AI companion · Not a therapist
         </p>
@@ -136,7 +136,7 @@ function MobileTabBar({ pathname }: { pathname: string }) {
                 </span>
                 <span
                   className={cn(
-                    "max-w-full truncate font-mono text-[0.625rem] leading-none tracking-[0.02em] uppercase",
+                    "max-w-full truncate font-sans text-[0.625rem] leading-none tracking-[0.02em] uppercase",
                     active ? "text-on-surface" : "text-muted",
                   )}
                 >

@@ -87,7 +87,12 @@ function MoodCheckIn({
     <section aria-labelledby="mood-checkin-title" className={panelClass}>
       <div className="grid gap-6 md:grid-cols-[auto_minmax(0,1fr)] md:items-center md:gap-8">
         <div className="flex flex-col items-center text-center md:w-48">
-          <MithraCompanion state={companionState} size="lg" tone={isDark ? "light" : "dark"} />
+          <MithraCompanion
+            state={companionState}
+            size="lg"
+            tone={isDark ? "light" : "dark"}
+            interactive
+          />
           <p
             className={cn(
               "eyebrow mt-2 flex items-center gap-2",

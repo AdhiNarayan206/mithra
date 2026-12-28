@@ -51,7 +51,7 @@ function WellbeingCard({ item }: { item: WellbeingItem }) {
           <StatusPill tone="default">{item.kind}</StatusPill>
           <SampleBadge />
         </div>
-        <span className="shrink-0 font-mono text-label-sm tracking-[0.03em] text-muted">
+        <span className="shrink-0 font-sans text-label-sm tracking-[0.03em] text-muted">
           {minutesLabel(item.readMinutes)} read
         </span>
       </div>
@@ -59,7 +59,7 @@ function WellbeingCard({ item }: { item: WellbeingItem }) {
       <h2 className="mt-5 font-sans text-headline-sm text-on-surface">{item.title}</h2>
       <p className="mt-3 flex-1 text-body-sm text-muted">{item.summary}</p>
 
-      <div className="mt-5 flex flex-wrap gap-x-2 gap-y-1 font-mono text-[0.6875rem] tracking-[0.05em] text-muted uppercase">
+      <div className="mt-5 flex flex-wrap gap-x-2 gap-y-1 font-sans text-[0.6875rem] tracking-[0.05em] text-muted uppercase">
         {item.topics.map((topic, index) => (
           <span key={topic}>
             {index > 0 && <span aria-hidden="true"> · </span>}
@@ -140,7 +140,7 @@ export function WellbeingExplorer({
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             placeholder="Search by feeling, topic or word…"
-            className="min-h-12 w-full rounded-sm border border-secondary/20 bg-neutral py-3 pr-12 pl-10 font-mono text-body-md text-on-surface placeholder:text-muted transition-colors duration-200 hover:border-secondary/35 focus:border-secondary"
+            className="min-h-12 w-full rounded-sm border border-secondary/20 bg-neutral py-3 pr-12 pl-10 font-sans text-body-md text-on-surface placeholder:text-muted transition-colors duration-200 hover:border-secondary/35 focus:border-secondary"
           />
           {query.length > 0 && (
             <button
@@ -236,7 +236,7 @@ export function WellbeingExplorer({
             )}
           </div>
           <div className="flex items-center gap-3">
-            <p role="status" aria-live="polite" className="font-mono text-label-sm tracking-[0.04em] text-muted uppercase">
+            <p role="status" aria-live="polite" className="font-sans text-label-sm tracking-[0.04em] text-muted uppercase">
               {isLoading && !items
                 ? "Loading reads…"
                 : `${items?.length ?? 0} ${(items?.length ?? 0) === 1 ? "read" : "reads"} · Sample library`}
@@ -245,7 +245,7 @@ export function WellbeingExplorer({
               <button
                 type="button"
                 onClick={resetFilters}
-                className="inline-flex min-h-11 items-center gap-1.5 font-mono text-label-sm tracking-[0.04em] text-on-surface uppercase underline decoration-secondary/30 underline-offset-4 hover:decoration-secondary"
+                className="inline-flex min-h-11 items-center gap-1.5 font-sans text-label-sm tracking-[0.04em] text-on-surface uppercase underline decoration-secondary/30 underline-offset-4 hover:decoration-secondary"
               >
                 <RotateCcw className="size-3.5" aria-hidden="true" />
                 Reset
@@ -320,7 +320,7 @@ export function WellbeingExplorer({
         </div>
         <Link
           href="/relief"
-          className="inline-flex min-h-11 shrink-0 items-center gap-2 self-start font-mono text-label-sm tracking-[0.05em] text-neutral uppercase underline decoration-neutral/35 underline-offset-4 hover:decoration-primary sm:self-center"
+          className="inline-flex min-h-11 shrink-0 items-center gap-2 self-start font-sans text-label-sm tracking-[0.05em] text-neutral uppercase underline decoration-neutral/35 underline-offset-4 hover:decoration-primary sm:self-center"
         >
           Open Stress Relief
           <ArrowRight className="size-4" aria-hidden="true" />

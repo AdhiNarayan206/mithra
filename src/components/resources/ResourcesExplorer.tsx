@@ -71,13 +71,13 @@ function ResourceCard({ item }: { item: ResourceItem }) {
         <div className="flex flex-wrap items-center justify-between gap-2">
           <span
             className={cn(
-              "inline-flex items-center rounded-full border px-2.5 py-1 font-mono text-[0.6875rem] leading-4 tracking-[0.06em] uppercase",
+              "inline-flex items-center rounded-full border px-2.5 py-1 font-sans text-[0.6875rem] leading-4 tracking-[0.06em] uppercase",
               CATEGORY_TONES[item.category],
             )}
           >
             {CATEGORY_LABELS[item.category]}
           </span>
-          <span className="font-mono text-label-sm tracking-[0.03em] text-muted">
+          <span className="font-sans text-label-sm tracking-[0.03em] text-muted">
             {minutesLabel(item.readMinutes)} read
           </span>
         </div>
@@ -90,7 +90,7 @@ function ResourceCard({ item }: { item: ResourceItem }) {
           <SampleBadge />
         </div>
 
-        <p className="mt-3 flex flex-wrap gap-x-2 gap-y-1 font-mono text-[0.6875rem] leading-4 tracking-[0.04em] text-muted">
+        <p className="mt-3 flex flex-wrap gap-x-2 gap-y-1 font-sans text-[0.6875rem] leading-4 tracking-[0.04em] text-muted">
           {tags.map((tag, index) => (
             <span key={tag}>
               {index > 0 && <span aria-hidden="true">· </span>}
@@ -174,7 +174,7 @@ export function ResourcesExplorer({
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             placeholder="Search by topic, deadline, hostel, sleep…"
-            className="min-h-12 w-full rounded-sm border border-secondary/20 bg-neutral py-3 pr-12 pl-10 font-mono text-body-md text-on-surface placeholder:text-muted transition-colors duration-200 hover:border-secondary/35 focus:border-secondary"
+            className="min-h-12 w-full rounded-sm border border-secondary/20 bg-neutral py-3 pr-12 pl-10 font-sans text-body-md text-on-surface placeholder:text-muted transition-colors duration-200 hover:border-secondary/35 focus:border-secondary"
           />
           {query.length > 0 && (
             <button
@@ -259,7 +259,7 @@ export function ResourcesExplorer({
             <p
               role="status"
               aria-live="polite"
-              className="font-mono text-label-sm tracking-[0.04em] text-muted uppercase"
+              className="font-sans text-label-sm tracking-[0.04em] text-muted uppercase"
             >
               {isLoading && !items
                 ? "Loading resources…"
@@ -269,7 +269,7 @@ export function ResourcesExplorer({
               <button
                 type="button"
                 onClick={resetFilters}
-                className="inline-flex min-h-11 items-center gap-1.5 font-mono text-label-sm tracking-[0.04em] text-on-surface uppercase underline decoration-secondary/30 underline-offset-4 hover:decoration-secondary"
+                className="inline-flex min-h-11 items-center gap-1.5 font-sans text-label-sm tracking-[0.04em] text-on-surface uppercase underline decoration-secondary/30 underline-offset-4 hover:decoration-secondary"
               >
                 <RotateCcw className="size-3.5" aria-hidden="true" />
                 Reset
@@ -343,7 +343,7 @@ export function ResourcesExplorer({
         </div>
         <Link
           href="/support"
-          className="inline-flex min-h-11 shrink-0 items-center gap-2 self-start font-mono text-label-sm tracking-[0.05em] text-neutral uppercase underline decoration-neutral/35 underline-offset-4 hover:decoration-primary sm:self-center"
+          className="inline-flex min-h-11 shrink-0 items-center gap-2 self-start font-sans text-label-sm tracking-[0.05em] text-neutral uppercase underline decoration-neutral/35 underline-offset-4 hover:decoration-primary sm:self-center"
         >
           Open Support Connect
           <ArrowRight className="size-4" aria-hidden="true" />

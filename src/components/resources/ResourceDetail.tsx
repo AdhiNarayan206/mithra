@@ -35,7 +35,7 @@ export function ResourceDetail({ item }: { item: ResourceItem }) {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <Link
           href="/resources"
-          className="inline-flex min-h-11 items-center gap-2 font-mono text-label-sm tracking-[0.05em] text-on-surface uppercase underline decoration-secondary/30 underline-offset-4 hover:decoration-secondary"
+          className="inline-flex min-h-11 items-center gap-2 font-sans text-label-sm tracking-[0.05em] text-on-surface uppercase underline decoration-secondary/30 underline-offset-4 hover:decoration-secondary"
         >
           <ArrowLeft className="size-4" aria-hidden="true" />
           Resources
@@ -49,7 +49,7 @@ export function ResourceDetail({ item }: { item: ResourceItem }) {
             <div className="flex flex-wrap items-center gap-2">
               <span
                 className={cn(
-                  "inline-flex items-center rounded-full border px-2.5 py-1 font-mono text-[0.6875rem] leading-4 tracking-[0.06em] uppercase",
+                  "inline-flex items-center rounded-full border px-2.5 py-1 font-sans text-[0.6875rem] leading-4 tracking-[0.06em] uppercase",
                   "border-primary/70 bg-primary/15 text-on-surface",
                 )}
               >
@@ -57,7 +57,7 @@ export function ResourceDetail({ item }: { item: ResourceItem }) {
               </span>
               <StatusPill tone="default">{KIND_LABELS[item.kind]}</StatusPill>
               <SampleBadge label="Sample resource" />
-              <span className="font-mono text-label-sm tracking-[0.03em] text-muted">
+              <span className="font-sans text-label-sm tracking-[0.03em] text-muted">
                 {minutesLabel(item.readMinutes)} read
               </span>
             </div>
@@ -65,7 +65,7 @@ export function ResourceDetail({ item }: { item: ResourceItem }) {
               {item.title}
             </h1>
             <p className="mt-4 text-body-lg text-muted">{item.summary}</p>
-            <p className="mt-4 font-mono text-[0.6875rem] tracking-[0.05em] text-muted uppercase">
+            <p className="mt-4 font-sans text-[0.6875rem] tracking-[0.05em] text-muted uppercase">
               {item.updatedLabel}
             </p>
           </header>
@@ -107,7 +107,7 @@ export function ResourceDetail({ item }: { item: ResourceItem }) {
                 <Info className="size-4" />
               </span>
               <div>
-                <p className="font-mono text-label-sm tracking-[0.05em] text-muted uppercase">
+                <p className="font-sans text-label-sm tracking-[0.05em] text-muted uppercase">
                   About this resource
                 </p>
                 <p className="mt-1.5 text-body-sm text-muted">{item.sourceNote}</p>
@@ -126,7 +126,7 @@ export function ResourceDetail({ item }: { item: ResourceItem }) {
                 {item.tags.map((tag) => (
                   <li
                     key={tag}
-                    className="rounded-full border border-secondary/15 bg-surface px-3 py-1.5 font-mono text-label-sm text-muted"
+                    className="rounded-full border border-secondary/15 bg-surface px-3 py-1.5 font-sans text-label-sm text-muted"
                   >
                     {tag}
                   </li>

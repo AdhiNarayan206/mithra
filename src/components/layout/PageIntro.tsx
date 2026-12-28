@@ -5,6 +5,7 @@ interface PageIntroProps {
   eyebrow?: string;
   title: ReactNode;
   description?: ReactNode;
+  descriptionClassName?: string;
   actions?: ReactNode;
   size?: "md" | "lg";
   className?: string;
@@ -15,6 +16,7 @@ export function PageIntro({
   eyebrow,
   title,
   description,
+  descriptionClassName,
   actions,
   size = "md",
   className,
@@ -32,7 +34,14 @@ export function PageIntro({
         {title}
       </h1>
       {description && (
-        <div className="mt-4 max-w-2xl text-body-md text-muted md:text-body-lg">{description}</div>
+        <div
+          className={cn(
+            "mt-4 max-w-2xl text-body-md text-muted md:text-body-lg",
+            descriptionClassName,
+          )}
+        >
+          {description}
+        </div>
       )}
       {actions && <div className="mt-6 flex flex-wrap items-center gap-3">{actions}</div>}
     </header>

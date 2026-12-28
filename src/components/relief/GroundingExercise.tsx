@@ -146,7 +146,7 @@ export function GroundingExercise() {
                     <span
                       aria-current={state === "current" ? "step" : undefined}
                       className={cn(
-                        "grid h-8 min-w-8 place-items-center rounded-full border font-mono text-label-sm tabular-nums",
+                        "grid h-8 min-w-8 place-items-center rounded-full border font-sans text-label-sm tabular-nums",
                         state === "current" && "border-secondary bg-secondary text-neutral",
                         state === "done" && "border-secondary/20 bg-neutral text-on-surface",
                         state === "upcoming" && "border-secondary/15 bg-transparent text-muted",
@@ -196,7 +196,7 @@ export function GroundingExercise() {
             <div className="mt-5 space-y-2">
               <label
                 htmlFor="grounding-note"
-                className="block font-mono text-label-sm tracking-[0.05em] text-on-surface uppercase"
+                className="block font-sans text-label-sm tracking-[0.05em] text-on-surface uppercase"
               >
                 {step.count === 1 ? "Jot it down" : "Jot a few down"}
                 <span className="ml-2 tracking-[0.02em] text-muted normal-case">(optional)</span>
@@ -238,7 +238,7 @@ export function GroundingExercise() {
       </div>
 
       <ReliefCompanionPanel state={finished ? "happy" : "calm"}>
-        <p className="font-mono text-label-sm tracking-[0.06em] text-neutral/70 uppercase">
+        <p className="font-sans text-label-sm tracking-[0.06em] text-neutral/70 uppercase">
           {finished ? "Right here with you" : `${step.count} to notice`}
         </p>
         <p className="mt-2 font-sans text-headline-sm text-neutral">

@@ -49,7 +49,7 @@ export function ReliefWorkspace({ initialTool, initialMinutes }: ReliefWorkspace
                   className="min-h-[52px] justify-start rounded-md px-3.5 py-2.5 normal-case tracking-normal md:px-4"
                 >
                   <Icon className="size-4 shrink-0" aria-hidden="true" />
-                  <span className="font-mono text-label-sm tracking-[0.04em] uppercase">
+                  <span className="font-sans text-label-sm tracking-[0.04em] uppercase">
                     {item.label}
                   </span>
                 </TabsTrigger>

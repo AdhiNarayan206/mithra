@@ -3,7 +3,7 @@ import { ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const FIELD_BASE =
-  "w-full rounded-sm border border-secondary/20 bg-surface px-3 py-3 font-mono text-body-md text-on-surface placeholder:text-muted transition-[border-color,background-color] duration-200 hover:border-secondary/35 focus:border-secondary aria-invalid:border-error disabled:cursor-not-allowed disabled:opacity-60";
+  "w-full rounded-sm border border-secondary/20 bg-surface px-3 py-3 font-sans text-body-md text-on-surface placeholder:text-muted transition-[border-color,background-color] duration-200 hover:border-secondary/35 focus:border-secondary aria-invalid:border-error disabled:cursor-not-allowed disabled:opacity-60";
 
 interface InputProps extends ComponentPropsWithRef<"input"> {
   invalid?: boolean;
@@ -84,11 +84,11 @@ export function Field({ id, label, hint, error, optional, className, children }:
       <div className="flex items-baseline justify-between gap-3">
         <label
           htmlFor={id}
-          className="font-mono text-label-sm tracking-[0.06em] text-on-surface uppercase"
+          className="font-sans text-label-sm tracking-[0.06em] text-on-surface uppercase"
         >
           {label}
         </label>
-        {optional && <span className="font-mono text-label-sm text-muted">Optional</span>}
+        {optional && <span className="font-sans text-label-sm text-muted">Optional</span>}
       </div>
       {children}
       {hint && (

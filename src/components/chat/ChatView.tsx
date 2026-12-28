@@ -25,7 +25,9 @@ import {
   Wind,
   type LucideIcon,
 } from "lucide-react";
-import { MithraCompanion } from "@/components/companion/MithraCompanion";
+import { MithraCharacter, type MithraCharacterState } from "@/components/companion/MithraCharacter";
+import { MithraStage } from "@/components/companion/MithraStage";
+import { VoiceWave } from "@/components/companion/VoiceWave";
 import { CrisisSupportPanel } from "@/components/safety/CrisisSupportPanel";
 import { SourceStack } from "@/components/chat/SourceStack";
 import { Button } from "@/components/ui/button";
@@ -33,13 +35,7 @@ import { PageIntro } from "@/components/layout/PageIntro";
 import { HELPLINES, SHORT_AI_NOTE } from "@/lib/constants/site";
 import { cn, createId, isAbortError } from "@/lib/utils";
 import { chatService } from "@/services";
-import type {
-  ChatMessage,
-  ChatTurn,
-  CompanionState,
-  NextStepIcon,
-  QuickActionIcon,
-} from "@/services/types";
+import type { ChatMessage, ChatTurn, NextStepIcon, QuickActionIcon } from "@/services/types";
 
 const STARTER_PROMPTS = [
   { label: "Exam stress", prompt: "Exams are stressing me out" },
@@ -158,7 +154,7 @@ function NextStepCards({ steps }: { steps: ChatMessage["nextSteps"] }) {
                     {step.title}
                   </span>
                   <span className="mt-1 block text-body-sm text-muted">{step.description}</span>
-                  <span className="mt-2 inline-flex items-center gap-1.5 font-mono text-label-sm tracking-[0.04em] text-on-surface uppercase">
+                  <span className="mt-2 inline-flex items-center gap-1.5 font-sans text-label-sm font-semibold tracking-[0.04em] text-on-surface uppercase">
                     {step.ctaLabel}
                     <ArrowRight
                       className="size-3.5 transition-transform duration-200 group-hover:translate-x-0.5"
@@ -183,8 +179,9 @@ function ChatSidePanel({ onPrompt }: { onPrompt: (prompt: string) => void }) {
         <h2 className="mt-2 font-sans text-headline-sm text-on-surface">
           A companion, not a clinician.
         </h2>
-        <p className="mt-2 text-body-sm text-muted">{SHORT_AI_NOTE} Mithra can be wrong, can&apos;t
-          diagnose, and can&apos;t contact anyone for you.</p>
+        <p className="mt-2 text-body-sm text-muted">
+          Mithra is an AI, not a therapist. It can be wrong and can&apos;t diagnose.
+        </p>
         <Link
           href="/privacy#limits"
           className="mt-3 inline-flex min-h-11 items-center gap-1.5 text-body-sm font-medium text-on-surface underline decoration-secondary/30 underline-offset-4 hover:decoration-secondary"
@@ -207,8 +204,7 @@ function ChatSidePanel({ onPrompt }: { onPrompt: (prompt: string) => void }) {
           </h2>
         </div>
         <p className="mt-3 text-body-sm text-muted">
-          This demo keeps the conversation in memory only. Reloading or closing the tab clears it
-          — there&apos;s no chat history to manage.
+          Kept in memory only. Reloading or closing the tab clears it.
         </p>
       </div>
 
@@ -492,52 +488,67 @@ export function ChatView({ initialQuestion = "" }: { initialQuestion?: string })
   }
 
   const typing = !busy && input.trim().length > 0;
-  const companionState: CompanionState = busy
-    ? phase === "thinking" || phase === "writing"
-      ? "thinking"
-      : "listening"
+  const characterState: MithraCharacterState = busy
+    ? phase === "writing"
+      ? "speaking"
+      : "thinking"
     : typing
       ? "listening"
       : messages.length > 0
         ? "calm"
         : "idle";
+  const speaking = busy && phase === "writing";
   const statusLabel = busy
-    ? phase === "writing"
-      ? "Writing…"
+    ? speaking
+      ? "Speaking…"
       : "Thinking…"
     : typing
       ? "Listening…"
-      : "Here with you";
+      : messages.length > 0
+        ? "Here with you"
+        : "Awake";
 
   const showEmptyState = messages.length === 0 && !busy;
 
   return (
     <div className="mx-auto w-full max-w-6xl">
+      {/* Below lg the chat workspace takes the remaining viewport, so the longer
+          intro is reserved for lg up where there is room for it. */}
       <PageIntro
         eyebrow="Chat"
         title="Talk it through"
-        description="Say it however it comes out. Mithra listens, asks a gentle question when it helps, and points you to sample sources and small next steps."
+        description="Say it however it comes out. Mithra listens and offers one small next step."
+        descriptionClassName="hidden lg:block"
       />
 
-      <div className="mt-6 grid gap-6 xl:grid-cols-[minmax(0,1fr)_19rem] xl:items-start">
+      <div className="mt-6 grid gap-6 lg:mt-5 xl:grid-cols-[minmax(0,1fr)_19rem] xl:items-start">
         <section
           aria-label="Chat with Mithra"
-          className="flex h-[calc(100dvh-16rem)] min-h-[26rem] flex-col overflow-hidden rounded-lg border border-secondary/15 bg-neutral lg:h-[calc(100dvh-21rem)] lg:min-h-[31rem]"
+          className="flex h-[calc(100dvh-16.25rem)] min-h-[24rem] flex-col overflow-hidden rounded-lg border border-secondary/15 bg-neutral md:h-[calc(100dvh-16.5rem)] lg:h-[calc(100dvh-21rem)] lg:min-h-[35rem]"
         >
           {/* Chat header */}
-          <div className="flex shrink-0 items-center justify-between gap-3 border-b border-secondary/10 bg-surface/60 px-4 py-3 md:px-5">
+          <div className="flex shrink-0 items-center justify-between gap-3 border-b border-secondary/10 bg-surface/60 px-4 py-2.5 md:px-5">
             <div className="flex min-w-0 items-center gap-3">
-              <MithraCompanion state={companionState} size="xs" decorative />
+              <span
+                className="block size-10 shrink-0 overflow-hidden rounded-full border border-secondary/15 bg-secondary"
+                aria-hidden="true"
+              >
+                <MithraCharacter state={characterState} variant="face" />
+              </span>
               <div className="min-w-0">
                 <p className="font-sans text-[1.0625rem] leading-tight font-medium text-on-surface">
                   Mithra
                 </p>
-                <p className="mt-0.5 truncate font-mono text-[0.6875rem] tracking-[0.05em] text-muted uppercase" aria-live="polite">
-                  {statusLabel}
+                <p
+                  className="mt-0.5 flex items-center gap-1.5 font-sans text-[0.6875rem] leading-4 font-semibold tracking-[0.07em] text-muted uppercase"
+                  aria-live="polite"
+                >
+                  <span className="truncate">{statusLabel}</span>
+                  {speaking && <VoiceWave active bars={4} className="shrink-0" />}
                 </p>
               </div>
             </div>
-            <span className="shrink-0 rounded-full border border-secondary/20 px-3 py-1 font-mono text-[0.6875rem] tracking-[0.05em] text-muted uppercase">
+            <span className="shrink-0 rounded-full border border-secondary/20 px-3 py-1 font-sans text-[0.6875rem] font-semibold tracking-[0.06em] text-muted uppercase">
               AI · Demo
             </span>
           </div>
@@ -555,14 +566,30 @@ export function ChatView({ initialQuestion = "" }: { initialQuestion?: string })
             </p>
 
             {showEmptyState ? (
-              <div className="flex min-h-full flex-col items-center justify-center py-2 text-center">
-                <MithraCompanion state="idle" size="md" className="chat-welcome-companion" />
-                <h2 className="mt-2 font-sans text-headline-md text-on-surface">Hi, I&apos;m Mithra.</h2>
-                <p className="mt-2 max-w-md text-body-sm text-muted md:text-body-md">
-                  You don&apos;t need the right words. Pick one below, or just start typing.
-                </p>
+              <div className="flex min-h-full flex-col justify-center py-1 sm:py-2">
+                <div className="mx-auto flex w-full max-w-xl items-center gap-3.5 text-left sm:gap-5">
+                  <div className="w-[6.25rem] shrink-0 sm:w-[10.5rem]">
+                    <MithraStage state="idle" variant="welcome" interactive>
+                      <p className="pointer-events-none absolute top-1.5 left-2 z-[2] flex items-center gap-1.5 font-sans text-[0.5625rem] leading-3 font-semibold tracking-[0.09em] text-neutral/80 uppercase sm:text-[0.625rem]">
+                        <span className="size-1.5 rounded-full bg-primary" aria-hidden="true" />
+                        Awake
+                      </p>
+                    </MithraStage>
+                  </div>
+                  <div className="min-w-0">
+                    <h2 className="font-sans text-[1.5rem] leading-tight font-semibold text-on-surface sm:text-headline-md">
+                      Hi, I&apos;m Mithra.
+                    </h2>
+                    <p className="mt-1.5 max-w-md text-body-sm text-muted md:text-body-md">
+                      You don&apos;t need the right words. Pick one below, or just start typing.
+                    </p>
+                    <p className="mt-2 hidden font-sans text-[0.75rem] leading-4 font-medium text-muted sm:block">
+                      Tap to say hi · hold to pat
+                    </p>
+                  </div>
+                </div>
                 <div
-                  className="mt-3 grid w-full max-w-sm grid-cols-2 gap-2"
+                  className="mt-3 grid w-full grid-cols-2 gap-2 sm:mx-auto sm:mt-4 sm:max-w-md"
                   role="group"
                   aria-label="Conversation starters"
                 >
@@ -571,7 +598,7 @@ export function ChatView({ initialQuestion = "" }: { initialQuestion?: string })
                       key={starter.prompt}
                       type="button"
                       onClick={() => sendMessage(starter.prompt)}
-                      className="min-h-11 rounded-full border border-secondary/20 bg-surface px-3 py-2 font-mono text-label-sm tracking-[0.02em] text-on-surface transition-[background-color,border-color] duration-200 hover:border-secondary hover:bg-tertiary"
+                      className="min-h-11 rounded-full border border-secondary/20 bg-surface px-3 py-2 font-sans text-label-md font-semibold text-on-surface transition-[background-color,border-color] duration-200 hover:border-secondary hover:bg-tertiary"
                     >
                       {starter.label}
                     </button>
@@ -608,11 +635,13 @@ export function ChatView({ initialQuestion = "" }: { initialQuestion?: string })
                   return (
                     <div key={message.id} className="flex items-start gap-3">
                       <span className="hidden shrink-0 sm:block" aria-hidden="true">
-                        <MithraCompanion
-                          state={message.isStreaming ? "thinking" : message.error ? "calm" : "calm"}
-                          size="sm"
-                          decorative
-                        />
+                        <span className="block size-9 overflow-hidden rounded-full border border-secondary/15 bg-secondary">
+                          <MithraCharacter
+                            state={message.isStreaming ? "speaking" : "calm"}
+                            variant="face"
+                            animated={false}
+                          />
+                        </span>
                       </span>
                       <div className="min-w-0 max-w-[42rem] flex-1">
                         <div
@@ -629,7 +658,7 @@ export function ChatView({ initialQuestion = "" }: { initialQuestion?: string })
                             <>
                               {message.error ? (
                                 <div role="alert">
-                                  <p className="font-mono text-label-sm tracking-[0.06em] text-error-text uppercase">
+                                  <p className="font-sans text-label-sm tracking-[0.06em] text-error-text uppercase">
                                     Reply interrupted
                                   </p>
                                   <p className="mt-2 text-body-md text-on-surface">{message.content}</p>
@@ -666,7 +695,7 @@ export function ChatView({ initialQuestion = "" }: { initialQuestion?: string })
                                   key={reply}
                                   type="button"
                                   onClick={() => sendMessage(reply)}
-                                  className="min-h-11 rounded-full border border-secondary/25 bg-neutral px-4 py-2 font-mono text-label-sm tracking-[0.02em] text-on-surface transition-[background-color,border-color] duration-200 hover:border-secondary hover:bg-primary"
+                                  className="min-h-11 rounded-full border border-secondary/25 bg-neutral px-4 py-2 font-sans text-label-md font-semibold text-on-surface transition-[background-color,border-color] duration-200 hover:border-secondary hover:bg-primary"
                                 >
                                   {reply}
                                 </button>
@@ -682,7 +711,9 @@ export function ChatView({ initialQuestion = "" }: { initialQuestion?: string })
                 {busy && !messages.some((message) => message.isStreaming) && (
                   <div className="flex items-start gap-3">
                     <span className="hidden shrink-0 sm:block" aria-hidden="true">
-                      <MithraCompanion state="thinking" size="sm" decorative />
+                      <span className="block size-9 overflow-hidden rounded-full border border-secondary/15 bg-secondary">
+                        <MithraCharacter state="thinking" variant="face" animated={false} />
+                      </span>
                     </span>
                     <div className="flex items-center gap-2 rounded-lg rounded-tl-sm border border-secondary/12 bg-surface px-4 py-3.5">
                       <TypingIndicator />
@@ -711,9 +742,9 @@ export function ChatView({ initialQuestion = "" }: { initialQuestion?: string })
                   element.style.height = `${Math.min(element.scrollHeight, 128)}px`;
                 }}
                 onKeyDown={handleKeyDown}
-                placeholder="Type what's on your mind…"
+                placeholder="Type a message…"
                 maxLength={1200}
-                className="max-h-32 min-h-11 flex-1 resize-none bg-transparent px-2 py-2.5 font-mono text-body-md text-on-surface placeholder:text-muted focus:outline-none"
+                className="max-h-32 min-h-11 flex-1 resize-none bg-transparent px-2 py-2.5 text-body-md text-on-surface placeholder:text-muted focus:outline-none"
                 aria-describedby="chat-composer-hint"
               />
               {busy && (
@@ -741,7 +772,7 @@ export function ChatView({ initialQuestion = "" }: { initialQuestion?: string })
                 <span className="hidden sm:inline">Enter to send · Shift + Enter for a new line · </span>
                 Mithra can be wrong — it&apos;s an AI, not a therapist.
               </p>
-              <span className="ml-auto hidden font-mono text-[0.6875rem] tracking-[0.04em] text-muted tabular-nums sm:inline">
+              <span className="ml-auto hidden font-sans text-[0.6875rem] tracking-[0.04em] text-muted tabular-nums sm:inline">
                 {input.length}/1200
               </span>
             </div>

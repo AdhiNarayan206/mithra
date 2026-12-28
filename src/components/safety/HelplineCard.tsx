@@ -33,7 +33,7 @@ export function HelplineCard({ helpline, onDark = false, className }: HelplineCa
           <Icon className="size-4" />
         </span>
         <div className="min-w-0">
-          <p className="font-mono text-label-sm tracking-[0.06em] uppercase">{helpline.name}</p>
+          <p className="font-sans text-label-sm tracking-[0.06em] uppercase">{helpline.name}</p>
           <p className="text-body-sm text-muted">{helpline.availability}</p>
         </div>
       </div>

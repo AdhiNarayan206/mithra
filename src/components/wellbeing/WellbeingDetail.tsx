@@ -20,7 +20,7 @@ export function WellbeingDetail({ item }: { item: WellbeingItem }) {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <Link
           href="/wellbeing"
-          className="inline-flex min-h-11 items-center gap-2 font-mono text-label-sm tracking-[0.05em] text-on-surface uppercase underline decoration-secondary/30 underline-offset-4 hover:decoration-secondary"
+          className="inline-flex min-h-11 items-center gap-2 font-sans text-label-sm tracking-[0.05em] text-on-surface uppercase underline decoration-secondary/30 underline-offset-4 hover:decoration-secondary"
         >
           <ArrowLeft className="size-4" aria-hidden="true" />
           Wellbeing Space
@@ -34,7 +34,7 @@ export function WellbeingDetail({ item }: { item: WellbeingItem }) {
             <div className="flex flex-wrap items-center gap-2">
               <StatusPill tone="default">{item.kind}</StatusPill>
               <SampleBadge label="Sample reading" />
-              <span className="font-mono text-label-sm tracking-[0.03em] text-muted">
+              <span className="font-sans text-label-sm tracking-[0.03em] text-muted">
                 {minutesLabel(item.readMinutes)} read
               </span>
             </div>
@@ -42,7 +42,7 @@ export function WellbeingDetail({ item }: { item: WellbeingItem }) {
               {item.title}
             </h1>
             <p className="mt-4 text-body-lg text-muted">{item.summary}</p>
-            <p className="mt-4 flex flex-wrap gap-x-2 gap-y-1 font-mono text-[0.6875rem] tracking-[0.05em] text-muted uppercase">
+            <p className="mt-4 flex flex-wrap gap-x-2 gap-y-1 font-sans text-[0.6875rem] tracking-[0.05em] text-muted uppercase">
               {item.topics.map((topic, index) => (
                 <span key={topic}>
                   {index > 0 && <span aria-hidden="true"> · </span>}
@@ -86,7 +86,7 @@ export function WellbeingDetail({ item }: { item: WellbeingItem }) {
                 <BookOpen className="size-4" />
               </span>
               <div>
-                <p className="font-mono text-label-sm tracking-[0.05em] text-muted uppercase">
+                <p className="font-sans text-label-sm tracking-[0.05em] text-muted uppercase">
                   About this reading
                 </p>
                 <p className="mt-1.5 text-body-sm text-muted">

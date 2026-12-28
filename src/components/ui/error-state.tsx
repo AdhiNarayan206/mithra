@@ -39,7 +39,7 @@ export function ErrorState({
           <TriangleAlert className="size-5" />
         </span>
         <div className="min-w-0">
-          <p className="font-mono text-label-sm tracking-[0.06em] text-error-text uppercase">
+          <p className="font-sans text-label-sm tracking-[0.06em] text-error-text uppercase">
             Something got in the way
           </p>
           <h3 className="mt-2 font-sans text-headline-sm text-on-surface">{title}</h3>

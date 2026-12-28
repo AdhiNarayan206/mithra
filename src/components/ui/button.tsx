@@ -12,7 +12,7 @@ export interface ButtonStyleOptions {
 }
 
 const BASE_BUTTON =
-  "inline-flex items-center justify-center gap-2 rounded-full font-mono text-label-md uppercase tracking-[0.06em] transition-[background-color,border-color,color,transform] duration-200 ease-out active:scale-[0.985] disabled:pointer-events-none disabled:opacity-50";
+  "inline-flex items-center justify-center gap-2 rounded-full font-sans text-label-md font-semibold tracking-[0.01em] transition-[background-color,border-color,color,transform] duration-200 ease-out active:scale-[0.985] disabled:pointer-events-none disabled:opacity-50";
 
 const BUTTON_VARIANTS: Record<ButtonVariant, string> = {
   primary:

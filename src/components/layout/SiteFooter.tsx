@@ -19,7 +19,7 @@ export function SiteFooter() {
           </div>
 
           <nav aria-label="Explore Mithra">
-            <h2 className="font-mono text-label-sm tracking-[0.08em] text-neutral/60 uppercase">
+            <h2 className="font-sans text-label-sm tracking-[0.08em] text-neutral/60 uppercase">
               Explore
             </h2>
             <ul className="mt-4 space-y-3">
@@ -37,7 +37,7 @@ export function SiteFooter() {
           </nav>
 
           <nav aria-label="Support and privacy">
-            <h2 className="font-mono text-label-sm tracking-[0.08em] text-neutral/60 uppercase">
+            <h2 className="font-sans text-label-sm tracking-[0.08em] text-neutral/60 uppercase">
               Support
             </h2>
             <ul className="mt-4 space-y-3">
@@ -55,7 +55,7 @@ export function SiteFooter() {
           </nav>
 
           <div>
-            <h2 className="font-mono text-label-sm tracking-[0.08em] text-neutral/60 uppercase">
+            <h2 className="font-sans text-label-sm tracking-[0.08em] text-neutral/60 uppercase">
               In a hard moment
             </h2>
             <ul className="mt-4 space-y-4">

@@ -24,7 +24,7 @@ export function ReadingToggle({ comfort, onChange, className }: ReadingTogglePro
         className,
       )}
     >
-      <span className="font-mono text-label-sm tracking-[0.05em] text-on-surface uppercase">
+      <span className="font-sans text-label-sm tracking-[0.05em] text-on-surface uppercase">
         Comfort reading
       </span>
       <span

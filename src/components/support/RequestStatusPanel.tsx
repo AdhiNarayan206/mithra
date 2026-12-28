@@ -18,7 +18,7 @@ const MODE_LABELS = { online: "Online", "in-person": "In person" } as const;
 function DetailRow({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div className="grid grid-cols-[6.25rem_minmax(0,1fr)] gap-3 border-t border-secondary/10 py-2 first:border-t-0 first:pt-0">
-      <dt className="font-mono text-[0.6875rem] leading-5 tracking-[0.05em] text-muted uppercase">
+      <dt className="font-sans text-[0.6875rem] leading-5 tracking-[0.05em] text-muted uppercase">
         {label}
       </dt>
       <dd className="min-w-0 text-body-sm break-words text-on-surface">{children}</dd>
@@ -60,10 +60,10 @@ export function RequestStatusPanel({ request, panelRef, onWithdraw }: RequestSta
           </div>
 
           <div className="mt-4 rounded-md border border-secondary/12 bg-neutral px-4 py-2.5">
-            <p className="font-mono text-[0.6875rem] leading-4 tracking-[0.05em] text-muted uppercase">
+            <p className="font-sans text-[0.6875rem] leading-4 tracking-[0.05em] text-muted uppercase">
               Reference
             </p>
-            <p className="mt-0.5 font-mono text-body-sm font-semibold tracking-[0.02em] break-all text-on-surface">
+            <p className="mt-0.5 font-sans text-body-sm font-semibold tracking-[0.02em] break-all text-on-surface">
               {request.reference}
             </p>
           </div>
@@ -79,7 +79,7 @@ export function RequestStatusPanel({ request, panelRef, onWithdraw }: RequestSta
             {request.input.note && <DetailRow label="Note">{request.input.note}</DetailRow>}
           </dl>
 
-          <p className="mt-3 font-mono text-[0.6875rem] leading-4 tracking-[0.03em] text-muted">
+          <p className="mt-3 font-sans text-[0.6875rem] leading-4 tracking-[0.03em] text-muted">
             Prepared {request.submittedAtLabel} · Sample data
           </p>
 
@@ -136,7 +136,7 @@ export function RequestStatusPanel({ request, panelRef, onWithdraw }: RequestSta
             ].map((step, index) => (
               <li key={step} className="flex items-start gap-3 text-body-sm text-muted">
                 <span
-                  className="grid size-6 shrink-0 place-items-center rounded-full border border-secondary/20 bg-neutral font-mono text-[0.6875rem] font-semibold text-on-surface"
+                  className="grid size-6 shrink-0 place-items-center rounded-full border border-secondary/20 bg-neutral font-sans text-[0.6875rem] font-semibold text-on-surface"
                   aria-hidden="true"
                 >
                   {index + 1}

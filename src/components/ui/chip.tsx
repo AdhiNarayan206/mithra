@@ -23,7 +23,7 @@ export function Chip({
       type={type}
       aria-pressed={selected}
       className={cn(
-        "inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-full border px-4 py-2 font-mono text-label-sm tracking-[0.04em] uppercase transition-[background-color,border-color,color] duration-200",
+        "inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-full border px-4 py-2 font-sans text-label-sm tracking-[0.04em] uppercase transition-[background-color,border-color,color] duration-200",
         selected
           ? "border-secondary bg-secondary text-neutral"
           : "border-secondary/20 bg-neutral text-on-surface hover:border-secondary/45 hover:bg-surface",

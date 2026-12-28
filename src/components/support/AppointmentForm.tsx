@@ -162,7 +162,7 @@ export function AppointmentForm({
             error: errors.mode?.message,
           })}
         >
-          <legend className="font-mono text-label-sm tracking-[0.06em] text-on-surface uppercase">
+          <legend className="font-sans text-label-sm tracking-[0.06em] text-on-surface uppercase">
             Format
           </legend>
           <div className="mt-2 grid grid-cols-2 gap-2">
@@ -184,7 +184,7 @@ export function AppointmentForm({
                   />
                   <span
                     className={cn(
-                      "flex min-h-12 items-center justify-center gap-2 rounded-sm border px-4 py-3 font-mono text-label-sm tracking-[0.04em] uppercase transition-[background-color,border-color,color] duration-200",
+                      "flex min-h-12 items-center justify-center gap-2 rounded-sm border px-4 py-3 font-sans text-label-sm tracking-[0.04em] uppercase transition-[background-color,border-color,color] duration-200",
                       "peer-checked:border-secondary peer-checked:bg-secondary peer-checked:text-neutral",
                       "peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-on-surface",
                       "peer-enabled:hover:border-secondary/45 peer-enabled:hover:bg-neutral peer-checked:peer-enabled:hover:bg-secondary",
@@ -238,7 +238,7 @@ export function AppointmentForm({
             {...register("note")}
           />
         </Field>
-        <p className="-mt-2 text-right font-mono text-[0.6875rem] leading-4 tracking-[0.04em] text-muted tabular-nums">
+        <p className="-mt-2 text-right font-sans text-[0.6875rem] leading-4 tracking-[0.04em] text-muted tabular-nums">
           {note.length}/500
         </p>
       </fieldset>
@@ -248,7 +248,7 @@ export function AppointmentForm({
           role="alert"
           className="mt-5 rounded-md border border-error/30 bg-neutral px-4 py-3 text-body-sm"
         >
-          <p className="font-mono text-label-sm tracking-[0.06em] text-error-text uppercase">
+          <p className="font-sans text-label-sm tracking-[0.06em] text-error-text uppercase">
             The sample request didn&apos;t go through
           </p>
           <p className="mt-1.5 text-on-surface">{submitError}</p>

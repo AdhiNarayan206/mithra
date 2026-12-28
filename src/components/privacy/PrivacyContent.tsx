@@ -196,7 +196,7 @@ export function PrivacyContent() {
                   href={`#${item.id}`}
                   className="group flex min-h-11 items-center gap-2.5 rounded-sm py-2 text-body-sm text-muted transition-colors duration-200 hover:text-on-surface"
                 >
-                  <span className="font-mono text-[0.6875rem] tabular-nums text-muted" aria-hidden="true">
+                  <span className="font-sans text-[0.6875rem] tabular-nums text-muted" aria-hidden="true">
                     {String(index + 1).padStart(2, "0")}
                   </span>
                   <span className="underline decoration-secondary/20 underline-offset-4 group-hover:decoration-secondary">

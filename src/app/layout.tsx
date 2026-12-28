@@ -1,18 +1,20 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Nunito_Sans, Quicksand } from "next/font/google";
 import { ScrollProgress } from "@/components/layout/ScrollProgress";
 import { SITE } from "@/lib/constants/site";
 import { UrgentHelpProvider } from "@/providers/UrgentHelpProvider";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+// Rounded display/UI face (headings, buttons, labels) …
+const quicksand = Quicksand({
+  variable: "--font-quicksand",
   subsets: ["latin"],
   display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+// … paired with a warm, highly readable body face for paragraphs and chat.
+const nunitoSans = Nunito_Sans({
+  variable: "--font-nunito",
   subsets: ["latin"],
   display: "swap",
 });
@@ -43,8 +45,8 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
-      <body className="min-h-dvh bg-neutral font-mono text-on-surface antialiased">
+    <html lang="en" className={`${quicksand.variable} ${nunitoSans.variable}`}>
+      <body className="min-h-dvh bg-neutral text-on-surface antialiased">
         <ScrollProgress />
         <UrgentHelpProvider>{children}</UrgentHelpProvider>
       </body>

@@ -106,7 +106,7 @@ export function FocusTimer({ initialMinutes }: { initialMinutes: FocusMinutes })
                 disabled={running}
                 onClick={() => chooseDuration(minutes)}
                 className={cn(
-                  "min-h-11 rounded-full border px-4 py-2 font-mono text-label-sm tracking-[0.04em] uppercase transition-[background-color,border-color,color] duration-200 disabled:cursor-not-allowed disabled:opacity-50",
+                  "min-h-11 rounded-full border px-4 py-2 font-sans text-label-sm tracking-[0.04em] uppercase transition-[background-color,border-color,color] duration-200 disabled:cursor-not-allowed disabled:opacity-50",
                   duration === minutes
                     ? "border-secondary bg-secondary text-neutral"
                     : "border-secondary/20 bg-neutral text-on-surface hover:border-secondary/45 hover:bg-surface",
@@ -133,7 +133,7 @@ export function FocusTimer({ initialMinutes }: { initialMinutes: FocusMinutes })
             </div>
             {task.trim().length > 0 && (
               <p className="max-w-xs rounded-md border border-secondary/10 bg-neutral px-3.5 py-2.5 text-body-sm text-muted sm:text-right">
-                <span className="block font-mono text-[0.6875rem] tracking-[0.05em] uppercase">
+                <span className="block font-sans text-[0.6875rem] tracking-[0.05em] uppercase">
                   One thing
                 </span>
                 <span className="mt-0.5 block font-medium text-on-surface">{task.trim()}</span>
@@ -196,7 +196,7 @@ export function FocusTimer({ initialMinutes }: { initialMinutes: FocusMinutes })
         <div className="mt-5 space-y-2">
           <label
             htmlFor="focus-task"
-            className="block font-mono text-label-sm tracking-[0.05em] text-on-surface uppercase"
+            className="block font-sans text-label-sm tracking-[0.05em] text-on-surface uppercase"
           >
             One thing for this block <span className="ml-2 tracking-[0.02em] text-muted normal-case">(optional)</span>
           </label>
@@ -216,7 +216,7 @@ export function FocusTimer({ initialMinutes }: { initialMinutes: FocusMinutes })
       </div>
 
       <ReliefCompanionPanel state={running ? "calm" : completed ? "happy" : "idle"}>
-        <p className="font-mono text-label-sm tracking-[0.06em] text-neutral/70 uppercase">
+        <p className="font-sans text-label-sm tracking-[0.06em] text-neutral/70 uppercase">
           {running ? "Mithra is sitting with you" : completed ? "Nicely done" : "No pressure"}
         </p>
         <p className="mt-2 font-sans text-headline-sm text-neutral">

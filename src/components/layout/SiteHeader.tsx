@@ -15,7 +15,7 @@ export function SiteHeader() {
             <Link
               key={item.href}
               href={item.href}
-              className="font-mono text-label-sm tracking-[0.05em] text-muted uppercase transition-colors duration-200 hover:text-on-surface"
+              className="font-sans text-label-sm tracking-[0.05em] text-muted uppercase transition-colors duration-200 hover:text-on-surface"
             >
               {item.label}
             </Link>
@@ -25,7 +25,7 @@ export function SiteHeader() {
         <div className="flex items-center gap-2 md:gap-3">
           <Link
             href="/home"
-            className="hidden font-mono text-label-sm tracking-[0.05em] text-on-surface uppercase underline decoration-secondary/30 underline-offset-4 transition-colors hover:decoration-secondary lg:inline-flex"
+            className="hidden font-sans text-label-sm tracking-[0.05em] text-on-surface uppercase underline decoration-secondary/30 underline-offset-4 transition-colors hover:decoration-secondary lg:inline-flex"
           >
             Open the app
           </Link>

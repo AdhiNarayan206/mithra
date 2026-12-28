@@ -22,7 +22,7 @@ export function UrgentHelpButton({ tone = "light", className }: UrgentHelpButton
       onClick={openUrgentHelp}
       aria-haspopup="dialog"
       className={cn(
-        "inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full border px-3.5 py-2 font-mono text-label-sm tracking-[0.05em] uppercase transition-[background-color,border-color,color] duration-200",
+        "inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full border px-3.5 py-2 font-sans text-label-sm tracking-[0.05em] uppercase transition-[background-color,border-color,color] duration-200",
         tone === "light"
           ? "border-secondary/25 bg-neutral text-on-surface hover:border-secondary hover:bg-surface"
           : "border-neutral/30 bg-transparent text-neutral hover:bg-neutral hover:text-on-surface",

@@ -93,7 +93,7 @@ function CounsellorCard({
           {counsellor.focusAreas.map((area) => (
             <li
               key={area}
-              className="rounded-full border border-secondary/15 bg-surface px-2.5 py-1 font-mono text-label-sm text-on-surface"
+              className="rounded-full border border-secondary/15 bg-surface px-2.5 py-1 font-sans text-label-sm text-on-surface"
             >
               {area}
             </li>
@@ -102,7 +102,7 @@ function CounsellorCard({
       </div>
 
       <div className="mt-4 rounded-md border border-secondary/10 bg-surface px-3.5 py-3">
-        <p className="flex items-center gap-1.5 font-mono text-[0.6875rem] leading-4 tracking-[0.05em] text-muted uppercase">
+        <p className="flex items-center gap-1.5 font-sans text-[0.6875rem] leading-4 tracking-[0.05em] text-muted uppercase">
           <CircleHelp className="size-3.5" aria-hidden="true" />
           How they work
         </p>
@@ -110,12 +110,12 @@ function CounsellorCard({
       </div>
 
       <dl className="mt-4 grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-2 text-body-sm">
-        <dt className="flex items-center gap-1.5 font-mono text-[0.6875rem] leading-5 tracking-[0.05em] text-muted uppercase">
+        <dt className="flex items-center gap-1.5 font-sans text-[0.6875rem] leading-5 tracking-[0.05em] text-muted uppercase">
           <Languages className="size-3.5" aria-hidden="true" />
           Languages
         </dt>
         <dd className="text-on-surface">{counsellor.languages.join(", ")}</dd>
-        <dt className="flex items-center gap-1.5 font-mono text-[0.6875rem] leading-5 tracking-[0.05em] text-muted uppercase">
+        <dt className="flex items-center gap-1.5 font-sans text-[0.6875rem] leading-5 tracking-[0.05em] text-muted uppercase">
           <Monitor className="size-3.5" aria-hidden="true" />
           Formats
         </dt>
@@ -124,7 +124,7 @@ function CounsellorCard({
         </dd>
       </dl>
 
-      <p className="mt-4 flex items-center gap-2 rounded-md border border-secondary/10 bg-surface px-3 py-2 font-mono text-label-sm text-on-surface">
+      <p className="mt-4 flex items-center gap-2 rounded-md border border-secondary/10 bg-surface px-3 py-2 font-sans text-label-sm text-on-surface">
         <CalendarClock className="size-4 shrink-0 text-muted" aria-hidden="true" />
         {counsellor.nextAvailableLabel}
       </p>

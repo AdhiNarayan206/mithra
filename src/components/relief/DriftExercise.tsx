@@ -9,7 +9,7 @@ import { ReliefCompanionPanel } from "@/components/relief/ReliefCompanionPanel";
 type DriftPhase = "writing" | "drifting" | "done";
 
 const FIELD_ON_DARK =
-  "min-h-12 w-full rounded-sm border border-neutral/25 bg-neutral/10 px-3 py-3 font-mono text-body-md text-neutral placeholder:text-neutral/45 transition-colors duration-200 hover:border-neutral/45 focus:border-primary";
+  "min-h-12 w-full rounded-sm border border-neutral/25 bg-neutral/10 px-3 py-3 font-sans text-body-md text-neutral placeholder:text-neutral/45 transition-colors duration-200 hover:border-neutral/45 focus:border-primary";
 
 /** "Let it drift" — a one-minute calming mini activity. Worries stay in memory only. */
 export function DriftExercise() {
@@ -72,7 +72,7 @@ export function DriftExercise() {
               <form onSubmit={setItDown} className="flex flex-1 flex-col">
                 <label
                   htmlFor="drift-worry"
-                  className="font-mono text-label-sm tracking-[0.05em] text-neutral/80 uppercase"
+                  className="font-sans text-label-sm tracking-[0.05em] text-neutral/80 uppercase"
                 >
                   A worry you&apos;d like to set down
                   <span className="ml-2 tracking-[0.02em] text-neutral/55 normal-case">(optional)</span>
@@ -101,7 +101,7 @@ export function DriftExercise() {
                   >
                     Set it down
                   </Button>
-                  <span className="font-mono text-label-sm tracking-[0.03em] text-neutral/55">
+                  <span className="font-sans text-label-sm tracking-[0.03em] text-neutral/55">
                     {worry.length}/80
                   </span>
                 </div>
@@ -110,7 +110,7 @@ export function DriftExercise() {
 
             {phase === "drifting" && (
               <div className="relative flex flex-1 flex-col">
-                <p className="font-mono text-label-sm tracking-[0.05em] text-neutral/70 uppercase">
+                <p className="font-sans text-label-sm tracking-[0.05em] text-neutral/70 uppercase">
                   Watch it float a little way off
                 </p>
                 <p className="mt-2 max-w-sm font-sans text-headline-sm text-neutral">
@@ -123,7 +123,7 @@ export function DriftExercise() {
                     <path d="M24 4v15" stroke="#232323" strokeWidth="2" />
                     <path d="M4 22h40l-6 10H10Z" fill="#ff9100" stroke="#232323" strokeWidth="2" strokeLinejoin="round" />
                   </svg>
-                  <span className="truncate font-mono text-label-sm">{boatLabel}</span>
+                  <span className="truncate font-sans text-label-sm">{boatLabel}</span>
                 </div>
 
                 <p className="sr-only" role="status" aria-live="polite">
@@ -165,7 +165,7 @@ export function DriftExercise() {
       </div>
 
       <ReliefCompanionPanel state={phase === "writing" ? "idle" : phase === "drifting" ? "calm" : "happy"}>
-        <p className="font-mono text-label-sm tracking-[0.06em] text-neutral/70 uppercase">
+        <p className="font-sans text-label-sm tracking-[0.06em] text-neutral/70 uppercase">
           {phase === "writing" ? "Mithra is here" : phase === "drifting" ? "Watching it go" : "You gave it a minute"}
         </p>
         <p className="mt-2 font-sans text-headline-sm text-neutral">

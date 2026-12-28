@@ -8,7 +8,7 @@ import {
   ShieldCheck,
   Wind,
 } from "lucide-react";
-import { MithraCompanion } from "@/components/companion/MithraCompanion";
+import { MithraStage } from "@/components/companion/MithraStage";
 import { LandingCompanionDemo } from "@/components/landing/LandingCompanionDemo";
 import { HelplineCard } from "@/components/safety/HelplineCard";
 import { buttonClasses, ButtonLink } from "@/components/ui/button";
@@ -21,8 +21,7 @@ const HELP_CARDS = [
     number: "01",
     eyebrow: "Chat",
     title: "Talk it through",
-    description:
-      "Say it messy. Mithra listens, asks one gentle question when it helps, and shows the sample sources behind its suggestions.",
+    description: "Say it messy. Mithra listens and asks one gentle question when it helps.",
     icon: MessageCircle,
     links: [{ href: "/chat", label: "Start talking" }],
   },
@@ -31,7 +30,7 @@ const HELP_CARDS = [
     eyebrow: "Wellbeing & Relief",
     title: "Steady yourself",
     description:
-      "Short reads by mood or topic, plus a breathing pause, 5-4-3-2-1 grounding, a focus timer and a one-minute “let it drift” moment.",
+      "Short reads by mood or topic, plus breathing, grounding, a focus timer and a quick “let it drift” pause.",
     icon: Wind,
     links: [
       { href: "/wellbeing", label: "Open Wellbeing Space" },
@@ -42,8 +41,7 @@ const HELP_CARDS = [
     number: "03",
     eyebrow: "Resources & Support",
     title: "Find the right help",
-    description:
-      "Practical guides for deadlines, hostel life and asking for help — plus sample counsellor profiles and a simple appointment request.",
+    description: "Practical guides, sample counsellor profiles and a simple appointment request.",
     icon: HeartHandshake,
     links: [
       { href: "/resources", label: "Browse resources" },
@@ -53,17 +51,17 @@ const HELP_CARDS = [
 ] as const;
 
 const SAFETY_POINTS = [
-  "Mithra is an AI, and never pretends otherwise.",
-  "It doesn't diagnose or replace a counsellor, doctor or trusted adult.",
-  "It won't give you a streak, a score or a guilt trip.",
-  "If a message suggests a crisis, Mithra stops the normal reply and puts real helplines first.",
+  "Mithra is an AI, always.",
+  "No diagnosis, no replacement for a real counsellor.",
+  "No streaks, scores or guilt trips.",
+  "Crisis messages get real helplines first, not a normal reply.",
 ];
 
 export default function LandingPage() {
   return (
     <>
       {/* Hero */}
-      <section className="container-page pt-10 pb-14 md:pt-16 md:pb-20 lg:pt-20 lg:pb-24">
+      <section className="container-page pt-10 pb-14 md:pt-14 md:pb-16 lg:pt-12 lg:pb-16 xl:pb-20">
         <div className="grid items-start gap-10 lg:grid-cols-[1.04fr_0.96fr] lg:gap-12 xl:gap-16">
           <div>
             <p className="eyebrow flex items-center gap-2">
@@ -74,8 +72,7 @@ export default function LandingPage() {
               A calmer way through college life.
             </h1>
             <p className="mt-6 max-w-xl text-body-lg text-muted">
-              Exams, friendships, sleep, the future — college asks a lot. Mithra is a small AI
-              companion you can talk to, with gentle practices and real places to find support.
+              Exams, friendships, sleep, the future. Mithra is a small AI companion for all of it.
             </p>
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
@@ -120,8 +117,7 @@ export default function LandingPage() {
             Built for the in-between moments of student life.
           </h2>
           <p className="mt-4 max-w-2xl text-body-md text-muted md:text-body-lg">
-            Between a lecture and the next deadline, on a bad night in the hostel, or when a
-            problem feels bigger than you can hold — start with whichever door feels easiest.
+            Start with whichever door feels easiest.
           </p>
         </div>
 
@@ -140,7 +136,7 @@ export default function LandingPage() {
                   >
                     <Icon className="size-5" />
                   </span>
-                  <span className="font-mono text-label-sm tracking-[0.06em] text-muted">
+                  <span className="font-sans text-label-sm tracking-[0.06em] text-muted">
                     {card.number}
                   </span>
                 </div>
@@ -173,8 +169,8 @@ export default function LandingPage() {
         <div className="mt-6 flex flex-col gap-3 rounded-md border border-secondary/10 bg-surface px-5 py-4 text-body-sm text-muted sm:flex-row sm:items-center sm:justify-between">
           <p className="flex items-start gap-2.5">
             <BookOpen className="mt-0.5 size-4 shrink-0 text-on-surface" aria-hidden="true" />
-            <span>Every read, practice, counsellor and college contact here is sample content for
-            this demo. The helplines are real.</span>
+            <span>Reads, practices, counsellors and college contacts here are sample content.
+            The helplines are real.</span>
           </p>
           <Link
             href="/privacy"
@@ -199,8 +195,7 @@ export default function LandingPage() {
                 Warm, not a know-it-all.
               </h2>
               <p className="mt-4 max-w-xl text-body-md text-neutral/80">
-                Mithra is designed to sit beside you, not above you. That means being clear about
-                what it is, what it can&apos;t do, and when a person should be the one helping.
+                Clear about what it is, what it can&apos;t do, and when a person should help.
               </p>
 
               <ul className="mt-7 space-y-4">
@@ -221,7 +216,7 @@ export default function LandingPage() {
                 href="/privacy"
                 className="group mt-7 inline-flex min-h-11 items-center gap-2 text-body-sm font-medium text-neutral underline decoration-neutral/35 underline-offset-4 hover:decoration-primary"
               >
-                Read about privacy and the limits of the AI
+                Privacy &amp; limits
                 <ArrowRight
                   className="size-4 transition-transform duration-200 group-hover:translate-x-0.5"
                   aria-hidden="true"
@@ -235,8 +230,7 @@ export default function LandingPage() {
                 <div>
                   <h3 className="font-sans text-headline-sm text-neutral">If you need someone now</h3>
                   <p className="mt-2 text-body-sm text-neutral/75">
-                    These two numbers are real, free and available around the clock. You don&apos;t
-                    have to be in immediate danger to call Tele-MANAS.
+                    Both numbers are real, free and available 24/7.
                   </p>
                 </div>
               </div>
@@ -256,7 +250,14 @@ export default function LandingPage() {
       <section aria-labelledby="closing-title" className="container-page pb-16 md:pb-24">
         <div className="grid items-center gap-8 rounded-xl border border-secondary/10 bg-surface px-5 py-10 md:px-10 md:py-12 lg:grid-cols-[auto_minmax(0,1fr)_auto] lg:gap-10 lg:px-14">
           <div className="flex justify-center lg:justify-start">
-            <MithraCompanion state="listening" size="lg" />
+            <div className="w-[8.75rem] sm:w-[10rem]">
+              <MithraStage state="idle" variant="cta" interactive>
+                <p className="pointer-events-none absolute top-2 left-2.5 z-[2] flex items-center gap-1.5 font-sans text-[0.5625rem] leading-3 font-semibold tracking-[0.09em] text-neutral/80 uppercase">
+                  <span className="size-1.5 rounded-full bg-primary" aria-hidden="true" />
+                  Awake
+                </p>
+              </MithraStage>
+            </div>
           </div>
           <div className="text-center lg:text-left">
             <p className="eyebrow">No right way to start</p>
@@ -264,8 +265,8 @@ export default function LandingPage() {
               You don&apos;t have to have the right words.
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-body-md text-muted lg:mx-0">
-              Open Chat and say one true thing, or begin with a two-minute mood check-in on Home.
-              You can stop whenever you like.
+              Say one true thing in Chat, or start with a quick mood check-in on Home. Stop
+              whenever you like.
             </p>
           </div>
           <div className="flex flex-col items-stretch gap-3 sm:flex-row sm:justify-center lg:flex-col lg:items-stretch">

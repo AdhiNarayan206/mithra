@@ -148,7 +148,7 @@ export function SourceStack({ sources, className }: SourceStackProps) {
           >
             <motion.span
               aria-hidden="true"
-              className="overflow-hidden text-ellipsis whitespace-nowrap pl-3 font-mono text-label-sm tracking-[0.03em] uppercase"
+              className="overflow-hidden text-ellipsis whitespace-nowrap pl-3 font-sans text-label-sm tracking-[0.03em] uppercase"
               initial={false}
               animate={{ opacity: open ? 0 : 1, x: open ? 10 : 0 }}
               transition={{ duration: time * 0.28, delay: open ? 0 : time * 0.32 }}
@@ -276,7 +276,7 @@ export function SourceStack({ sources, className }: SourceStackProps) {
                     }}
                     transition={{ ...spring, opacity: fade }}
                   >
-                    <span className="flex items-center justify-between gap-3 font-mono text-[0.6875rem] leading-4 tracking-[0.06em] text-muted uppercase">
+                    <span className="flex items-center justify-between gap-3 font-sans text-[0.6875rem] leading-4 tracking-[0.06em] text-muted uppercase">
                       <span>{selected.kindLabel} · Sample</span>
                       <span>
                         {index + 1} / {count}
